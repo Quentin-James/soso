@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoSo - Pour mon amour</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>SoSo</h1>
+    <p class="subtitle">Je te demande pardon ❤️</p>
+  </header>
+
+  <nav class="nav-tabs">
+    <button type="button" class="tab-btn active" data-tab="random">Mots d'amour</button>
+    <button type="button" class="tab-btn" data-tab="french">Mots français</button>
+    <button type="button" class="tab-btn" data-tab="quotes">Citations</button>
+    <button type="button" class="tab-btn" data-tab="game">Mini-jeu</button>
+    <button type="button" class="tab-btn" data-tab="notes">Notes</button>
+    <button type="button" class="tab-btn" data-tab="theme">Thème</button>
+  </nav>
+
+  <main class="container">
+    <!-- Section: Random Love Words -->
+    <section id="random" class="tab-content active">
+      <div class="card">
+        <h2>Mot d'amour aléatoire</h2>
+        <div class="random-display">
+          <div class="word-card">
+            <span class="lang-badge" id="random-lang">EN</span>
+            <h3 class="random-word" id="random-word">love</h3>
+            <p class="translation" id="random-translation">= amour</p>
+          </div>
+        </div>
+        <button type="button" id="randomize" class="btn-primary">Nouveau mot ✨</button>
+      </div>
+    </section>
+
+    <!-- Section: French Lovely Words -->
+    <section id="french" class="tab-content">
+      <div class="card">
+        <h2>Jolis mots français</h2>
+        <p class="subtitle">Des mots doux pour exprimer l'amour</p>
+        <ul id="french-words-list" class="words-list"></ul>
+      </div>
+    </section>
+
+    <!-- Section: Quotes & Poems -->
+    <section id="quotes" class="tab-content">
+      <div class="card">
+        <h2>Citations & Poèmes</h2>
+        <p class="subtitle">Des mots romantiques du monde entier</p>
+        <ul id="quotes-list" class="quotes-list"></ul>
+      </div>
+    </section>
+
+    <!-- Section: Matching Game -->
+    <section id="game" class="tab-content">
+      <div class="card">
+        <h2>Jeu des paires</h2>
+        <p class="subtitle">Associe les mots d'amour dans différentes langues</p>
+        <p id="game-status" class="game-status">Coups: 0 · Paires: 0/6</p>
+        <div id="game-board" class="game-board"></div>
+        <button type="button" id="game-reset" class="btn-secondary">Nouvelle partie</button>
+      </div>
+    </section>
+
+    <!-- Section: Virtual Notes -->
+    <section id="notes" class="tab-content">
+      <div class="card">
+        <h2>Notes d'amour virtuelles</h2>
+        <p class="subtitle">Envoie un message à ton amour</p>
+
+        <form id="notes-form" class="notes-form">
+          <div class="form-group">
+            <label for="note-sender">De:</label>
+            <input type="text" id="note-sender" placeholder="Ton prénom" value="Moi">
+          </div>
+
+          <div class="form-group">
+            <label for="note-recipient">À:</label>
+            <input type="text" id="note-recipient" placeholder="Son prénom" value="Toi">
+          </div>
+
+          <div class="form-group">
+            <label for="note-language">Langue:</label>
+            <select id="note-language">
+              <option value="FR">Français</option>
+              <option value="EN">English</option>
+              <option value="ES">Español</option>
+              <option value="IT">Italiano</option>
+              <option value="PT">Português</option>
+              <option value="DE">Deutsch</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="note-message">Message:</label>
+            <textarea id="note-message" rows="4" placeholder="Écris ton message d'amour ici..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Envoyer 💌</button>
+        </form>
+
+        <div class="notes-header">
+          <h3>Notes envoyées</h3>
+          <button type="button" id="notes-clear" class="btn-ghost">Tout effacer</button>
+        </div>
+        <div id="notes-list" class="notes-list"></div>
+      </div>
+    </section>
+
+    <!-- Section: Theme Customization -->
+    <section id="theme" class="tab-content">
+      <div class="card">
+        <h2>Personnalisation</h2>
+        <p class="subtitle">Personnalise l'apparence de l'application</p>
+
+        <div class="form-group">
+          <label for="theme-select">Thème:</label>
+          <select id="theme-select">
+            <option value="light">Clair</option>
+            <option value="dark">Sombre</option>
+            <option value="romantic">Romantique</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="accent-color">Couleur d'accent:</label>
+          <input type="color" id="accent-color" value="#ff6b88">
+        </div>
+
+        <div class="form-group">
+          <label for="font-scale">Taille du texte: <span id="font-scale-value">1.0</span></label>
+          <input type="range" id="font-scale" min="0.8" max="1.4" step="0.1" value="1.0">
+        </div>
+
+        <div class="theme-preview">
+          <p>Aperçu: <span style="color: var(--accent)">Je t'aime ❤️</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Fait avec ❤️ pour toi</p>
+  </footer>
+
+  <script src="dist/index.js"></script>
+</body>
+</html>
+

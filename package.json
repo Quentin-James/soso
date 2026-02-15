@@ -1,0 +1,17 @@
+{
+  "name": "soso",
+  "version": "1.0.0",
+  "description": "Application d'amour mobile-first pour demander pardon",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "dev": "tsc --watch",
+    "start": "npx http-server -p 8080 -o"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.5.3"
+  },
+  "private": true
+}
